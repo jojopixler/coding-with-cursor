@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Camera Filters</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Live Camera Filters</h1>
+      <p>Allow camera access and switch filters in real time.</p>
+    </header>
+
+    <main class="app-main">
+      <section class="video-section">
+        <div class="video-container">
+          <video id="video" autoplay playsinline></video>
+          <div id="videoOverlay" class="video-overlay hidden">
+            <span id="overlayMessage"></span>
+          </div>
+          <canvas id="pixelCanvas" class="pixel-canvas hidden"></canvas>
+        </div>
+      </section>
+
+      <section class="controls-section">
+        <button id="startButton" class="primary-button">
+          Start Camera
+        </button>
+
+        <p id="statusMessage" class="status">
+          Camera is not started.
+        </p>
+
+        <div class="filters">
+          <h2>Filters</h2>
+          <div class="filter-buttons">
+            <button class="filter-button active" data-filter="filter-none">
+              Original
+            </button>
+            <button class="filter-button" data-filter="filter-warm">
+              Warm Glow
+            </button>
+            <button class="filter-button" data-filter="filter-cool">
+              Cool
+            </button>
+            <button class="filter-button" data-filter="filter-vintage">
+              Vintage
+            </button>
+            <button class="filter-button" data-filter="filter-bw">
+              B&amp;W
+            </button>
+            <button class="filter-button" data-filter="filter-dramatic">
+              Dramatic
+            </button>
+            <button class="filter-button" data-filter="filter-pixelate">
+              Pixelate
+            </button>
+            <button class="filter-button" data-filter="filter-halftone">
+              Halftone
+            </button>
+          </div>
+          <div class="pixel-size-control hidden" id="pixelSizeControl">
+            <label for="pixelSizeRange">Pixel size</label>
+            <input
+              type="range"
+              id="pixelSizeRange"
+              min="2"
+              max="40"
+              value="8"
+            />
+            <span id="pixelSizeValue">8</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>
+        For camera access, open this page over HTTPS or on <code>localhost</code>.
+      </small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
